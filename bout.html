@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About me</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<nav>
+
+  <a href="index.html">
+    Inicio
+  </a>
+
+</nav>
+
+  <div class="container">
+
+    <!-- SCROLL BURBUJAS -->
+
+    <div class="scrollbar">
+
+      <div class="line"></div>
+
+      <div class="numbers">
+
+        <div class="item active" data-index="0"></div>
+        <div class="item" data-index="1"></div>
+        <div class="item" data-index="2"></div>
+        <div class="item" data-index="3"></div>
+        <div class="item" data-index="4"></div>
+
+      </div>
+
+    </div>
+
+    <!-- CONTENIDO -->
+
+    <div class="content" id="content">
+
+
+      <section id="About me">
+
+        <h1>About me</h1>
+
+        <img src="Photos/OIP.webp" alt="Profile Photo">
+
+        <p>
+          I am a passionate Junior Front-End Developer dedicated to building clean, responsive, and user-centric web experiences. 
+          With a solid foundation in HTML, CSS, and JavaScript, 
+          I focus on writing efficient code and turning creative designs into functional digital products. 
+          I love solving logic puzzles and am constantly exploring new tools to enhance my workflow and deliver high-quality results.
+        </p>
+        
+
+      </section>
+
+      <section id="Skills">
+
+  <h1>Skills</h1>
+
+  <p>
+    Proficient in crafting responsive, interactive web interfaces using HTML, CSS, and JavaScript. 
+    Skilled in version control and collaborative workflows via GitHub to ensure clean, efficient code management. 
+    Dedicated to building seamless user experiences with modern web standards.
+  </p>
+
+  <div class="skills-icons">
+
+    <img src="Photos/3d-python-programming-language-logo-free-png.webp">
+
+    <img src="Photos/3d-javascript-logo-design-free-png.webp">
+
+    <img src="Photos/visual-studio-code-3d-icon-transparent-background-free-png.webp">
+
+    <img src="Photos/Github-Logo-Transparent.png">
+
+  </div>
+
+</section>
+      <section id="proyects">
+
+        <h1>Proyects</h1>
+<!-- BOTÓN IMAGEN -->
+<a href="carta.html" class="love-btn">
+  <img src="Photos/png-clipart-snoopy-charlie-brown-peanuts-cartoon-valentines-day-thumbnail.png" alt="Carta de amor">
+</a>
+
+      </section>
+<section id="contact">
+
+  <h1>Contact</h1>
+
+  <a 
+    class="btn"
+    href="mailto:melanybayona1526@gmail.com"
+  >
+    Enviar Correo
+  </a>
+
+  <a 
+    class="btn"
+    href="https://github.com/Melany-26"
+    target="_blank"
+  >
+    Ir a GitHub
+  </a>
+
+</section>
+
+    </div>
+
+  </div>
+
+<script>
+
+const content = document.getElementById('content');
+
+const items = document.querySelectorAll('.item');
+
+/* ===== IR A SECCIÓN ===== */
+
+function goSection(index){
+
+  content.scrollTo({
+    top:index * window.innerHeight,
+    behavior:'smooth'
+  });
+
+}
+
+/* ===== DETECTAR URL ===== */
+
+const params = new URLSearchParams(window.location.search);
+
+const section = params.get('section');
+
+if(section !== null){
+
+  setTimeout(()=>{
+
+    goSection(parseInt(section));
+
+  },100);
+
+}
+
+/* ===== ACTIVAR BURBUJAS ===== */
+
+content.addEventListener('scroll', () => {
+
+  const current = Math.round(
+    content.scrollTop / window.innerHeight
+  );
+
+  items.forEach(item => {
+    item.classList.remove('active');
+  });
+
+  if(items[current]){
+    items[current].classList.add('active');
+  }
+
+});
+
+/* ===== CLICK BURBUJAS ===== */
+
+items.forEach((item,index)=>{
+
+  item.addEventListener('click', ()=>{
+
+    goSection(index);
+
+  });
+
+});
+
+</script>
+</body>
+</html>
