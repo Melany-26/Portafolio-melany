@@ -150,3 +150,58 @@ h2{
     position: relative;
     z-index: 2;
 }
+@media (max-width:768px){
+
+    body{
+        padding: 40px 15px;
+    }
+
+    .sobre{
+        width: 100%;
+        min-height: auto;
+    }
+
+    .tapa{
+        height: 180px;
+    }
+
+    .carta{
+        position: relative;
+        width: 92%;
+        padding: 25px;
+        top: 0;
+        min-height: auto;
+    }
+
+    p{
+        text-align: left;
+        line-height: 1.6;
+    }
+
+}
+
+@media (max-width:480px){
+
+    body{
+        padding: 20px 10px;
+    }
+    .sobre{
+        width: 100%;
+    }
+    .tapa{
+        height: 140px;
+    }
+    .carta{
+        width: 95%;
+        padding: 20px;
+    }
+    h1{
+        margin-bottom: 18px;
+    }
+    p{
+        font-size: 16px;
+    }
+    h2{
+        margin-top: 20px;
+    }
+}
